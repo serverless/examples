@@ -41,6 +41,21 @@
       "runUrl": "https://github.com/serverless/examples/actions/runs/47028146804"
     }
   },
+  "aws-node-cloud-extensions-parameter-store": {
+    "runs": [
+      {
+        "result": "pass",
+        "date": "2026-12-03",
+        "frameworkVersion": "4.48.0",
+        "runUrl": "https://github.com/serverless/examples/actions/runs/47210069918"
+      }
+    ],
+    "verified": {
+      "date": "2026-12-03",
+      "frameworkVersion": "4.48.0",
+      "runUrl": "https://github.com/serverless/examples/actions/runs/47210069918"
+    }
+  },
   "aws-node-customer-managed-runtime": {
     "runs": [
       {
