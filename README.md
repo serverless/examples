@@ -203,6 +203,7 @@ serverless deploy
 | [AppSync GraphQL API with DynamoDB (NodeJS)](https://github.com/serverless/examples/tree/v4/aws-node-appsync-dynamodb) <br/> An AWS AppSync GraphQL API with API key authentication and two JavaScript resolvers that write and read posts in a DynamoDB table, from the built-in appSync block of serverless.yml. | nodeJS |
 | [AWS Step Functions state machine (NodeJS)](https://github.com/serverless/examples/tree/v4/aws-node-step-functions) <br/> Deploy a Step Functions state machine that runs two Node.js Lambda functions with a retry, a wait and a choice, and start an execution with serverless invoke stepf. | nodeJS |
 | [Node EventBridge Rule on AWS](https://github.com/serverless/examples/tree/v4/aws-node-eventbridge-rule) <br/> This example shows how an Amazon EventBridge rule on the default event bus invokes a Lambda function only for the events that match its content filter. | nodeJS |
+| [Read Parameter Store through Cloud Extensions (Node.js)](https://github.com/serverless/examples/tree/v4/aws-node-cloud-extensions-parameter-store) <br/> Deploy a Node.js function that reads a Parameter Store parameter from a local cache with AWS Systems Manager Cloud Extensions, configured with provider.cloudExtensions. | nodeJS |
 <!-- AUTO-GENERATED-CONTENT:END -->
 
 ## Community Examples

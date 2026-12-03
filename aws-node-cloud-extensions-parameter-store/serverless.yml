@@ -1,0 +1,45 @@
+# A Node.js function that reads a Parameter Store parameter through AWS Systems
+# Manager Cloud Extensions: a runtime in the function's execution environment
+# that answers the read from a local cache at http://localhost:5333.
+service: parameter-reader
+
+provider:
+  name: aws
+  runtime: nodejs26.x
+  architecture: arm64
+  # Every function gets the Parameter Store extension. The Framework creates
+  # the Cloud Extensions profile, its entry and the role below, adds the
+  # runtime layer and sets AWS_CLOUDEXTENSIONS_PROFILE on each function.
+  cloudExtensions:
+    aws:parameterstore:
+      iam:
+        # The role the extension calls Parameter Store with. The function's
+        # own role gets no Parameter Store permission.
+        role:
+          statements:
+            - Effect: Allow
+              Action:
+                - ssm:GetParameter
+                - ssm:GetParameters
+              Resource: arn:aws:ssm:${aws:region}:${aws:accountId}:parameter${self:custom.parameterName}
+
+custom:
+  # One parameter per stage, so two stages can live in one account
+  parameterName: /${self:service}/${sls:stage}/greeting
+
+functions:
+  reader:
+    handler: handler.reader
+    environment:
+      PARAMETER_NAME: ${self:custom.parameterName}
+
+resources:
+  Resources:
+    # The parameter the function reads. The Framework doesn't create
+    # parameters, so it comes from CloudFormation.
+    GreetingParameter:
+      Type: AWS::SSM::Parameter
+      Properties:
+        Name: ${self:custom.parameterName}
+        Type: String
+        Value: Hello from Parameter Store
