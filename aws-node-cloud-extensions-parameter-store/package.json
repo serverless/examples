@@ -1,0 +1,10 @@
+{
+  "name": "aws-node-cloud-extensions-parameter-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Node.js function that reads Parameter Store through AWS Systems Manager Cloud Extensions, deployed with the Serverless Framework",
+  "type": "module",
+  "dependencies": {
+    "@aws-sdk/client-ssm": "3.1180.0"
+  }
+}
