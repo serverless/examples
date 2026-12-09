@@ -1,0 +1,9 @@
+service: aws-python-fastapi-web-app
+
+provider:
+  name: aws
+  region: us-east-1
+
+webApps:
+  api:
+    entry: src/main.py:app

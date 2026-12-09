@@ -204,6 +204,7 @@ serverless deploy
 | [AWS Step Functions state machine (NodeJS)](https://github.com/serverless/examples/tree/v4/aws-node-step-functions) <br/> Deploy a Step Functions state machine that runs two Node.js Lambda functions with a retry, a wait and a choice, and start an execution with serverless invoke stepf. | nodeJS |
 | [Node EventBridge Rule on AWS](https://github.com/serverless/examples/tree/v4/aws-node-eventbridge-rule) <br/> This example shows how an Amazon EventBridge rule on the default event bus invokes a Lambda function only for the events that match its content filter. | nodeJS |
 | [Read Parameter Store through Cloud Extensions (Node.js)](https://github.com/serverless/examples/tree/v4/aws-node-cloud-extensions-parameter-store) <br/> Deploy a Node.js function that reads a Parameter Store parameter from a local cache with AWS Systems Manager Cloud Extensions, configured with provider.cloudExtensions. | nodeJS |
+| [FastAPI web app on AWS Lambda Web Functions](https://github.com/serverless/examples/tree/v4/aws-python-fastapi-web-app) <br/> This example deploys a FastAPI app to AWS Lambda Web Functions with the Serverless Framework, on the Python 3.15 runtime. The app has no Lambda-specific code, and the Framework installs its dependencies as Linux arm64 wheels. | python |
 <!-- AUTO-GENERATED-CONTENT:END -->
 
 ## Community Examples
