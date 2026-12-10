@@ -2937,6 +2937,18 @@
     "authorAvatar": "https://avatars1.githubusercontent.com/u/13742415?s=200&v=4"
   },
   {
+    "title": "FastAPI web app on AWS Lambda Web Functions",
+    "name": "aws-python-fastapi-web-app",
+    "description": "This example deploys a FastAPI app to AWS Lambda Web Functions with the Serverless Framework, on the Python 3.15 runtime. The app has no Lambda-specific code, and the Framework installs its dependencies as Linux arm64 wheels.",
+    "githubUrl": "https://github.com/serverless/examples/tree/v4/aws-python-fastapi-web-app",
+    "framework": "v4",
+    "language": "python",
+    "platform": "aws",
+    "authorLink": "https://github.com/serverless",
+    "authorName": "Serverless, Inc.",
+    "authorAvatar": "https://avatars1.githubusercontent.com/u/13742415?s=200&v=4"
+  },
+  {
     "title": "Web app with Elastic IPs on AWS Lambda Web Functions",
     "name": "aws-node-web-app-elastic-ip",
     "description": "This example deploys a web app to AWS Lambda Web Functions whose outbound internet requests come from fixed Elastic IP addresses, ready for a partner's allow list, without a NAT gateway.",
