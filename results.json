@@ -377,6 +377,21 @@
       "runUrl": "https://github.com/serverless/examples/actions/runs/48464571026"
     }
   },
+  "aws-python-fastapi-web-app": {
+    "runs": [
+      {
+        "result": "pass",
+        "date": "2026-12-10",
+        "frameworkVersion": "4.49.0",
+        "runUrl": "https://github.com/serverless/examples/actions/runs/48663449794"
+      }
+    ],
+    "verified": {
+      "date": "2026-12-10",
+      "frameworkVersion": "4.49.0",
+      "runUrl": "https://github.com/serverless/examples/actions/runs/48663449794"
+    }
+  },
   "aws-python-flask-api": {
     "runs": [
       {
