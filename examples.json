@@ -2947,5 +2947,17 @@
     "authorLink": "https://github.com/serverless",
     "authorName": "Serverless, Inc.",
     "authorAvatar": "https://avatars1.githubusercontent.com/u/13742415?s=200&v=4"
+  },
+  {
+    "title": "Web app with Elastic IPs on AWS Lambda Web Functions",
+    "name": "aws-node-web-app-elastic-ip",
+    "description": "This example deploys a web app to AWS Lambda Web Functions whose outbound internet requests come from fixed Elastic IP addresses, ready for a partner's allow list, without a NAT gateway.",
+    "githubUrl": "https://github.com/serverless/examples/tree/v4/aws-node-web-app-elastic-ip",
+    "framework": "v4",
+    "language": "node",
+    "platform": "aws",
+    "authorLink": "https://github.com/serverless",
+    "authorName": "Serverless, Inc.",
+    "authorAvatar": "https://avatars1.githubusercontent.com/u/13742415?s=200&v=4"
   }
 ]

@@ -1,0 +1,81 @@
+service: web-app-elastic-ip
+
+provider:
+  name: aws
+  region: us-east-1
+
+webApps:
+  api:
+    entry: src/server.js
+    vpc:
+      subnetIds:
+        - !Ref PublicSubnetA
+        - !Ref PublicSubnetB
+      securityGroupIds:
+        - !Ref WebAppSecurityGroup
+      # Outbound internet traffic leaves from Elastic IP addresses
+      elasticIp: true
+
+resources:
+  extensions:
+    # Lambda creates the connector's Elastic IPs only once the internet
+    # gateway is attached, so create the connector after the public route
+    ApiWebFunctionNetworkConnector:
+      DependsOn:
+        - PublicRoute
+  Resources:
+    # A VPC with two public subnets: a route to an internet gateway, which
+    # Elastic IPs need. The Framework doesn't create VPCs.
+    Vpc:
+      Type: AWS::EC2::VPC
+      Properties:
+        CidrBlock: 10.0.0.0/16
+        EnableDnsSupport: true
+        EnableDnsHostnames: true
+    InternetGateway:
+      Type: AWS::EC2::InternetGateway
+    InternetGatewayAttachment:
+      Type: AWS::EC2::VPCGatewayAttachment
+      Properties:
+        VpcId: !Ref Vpc
+        InternetGatewayId: !Ref InternetGateway
+    PublicRouteTable:
+      Type: AWS::EC2::RouteTable
+      Properties:
+        VpcId: !Ref Vpc
+    PublicRoute:
+      Type: AWS::EC2::Route
+      DependsOn: InternetGatewayAttachment
+      Properties:
+        RouteTableId: !Ref PublicRouteTable
+        DestinationCidrBlock: 0.0.0.0/0
+        GatewayId: !Ref InternetGateway
+    PublicSubnetA:
+      Type: AWS::EC2::Subnet
+      Properties:
+        VpcId: !Ref Vpc
+        CidrBlock: 10.0.0.0/24
+        AvailabilityZone: !Select [0, !GetAZs '']
+    PublicSubnetB:
+      Type: AWS::EC2::Subnet
+      Properties:
+        VpcId: !Ref Vpc
+        CidrBlock: 10.0.1.0/24
+        AvailabilityZone: !Select [1, !GetAZs '']
+    PublicSubnetARouteTable:
+      Type: AWS::EC2::SubnetRouteTableAssociation
+      Properties:
+        SubnetId: !Ref PublicSubnetA
+        RouteTableId: !Ref PublicRouteTable
+    PublicSubnetBRouteTable:
+      Type: AWS::EC2::SubnetRouteTableAssociation
+      Properties:
+        SubnetId: !Ref PublicSubnetB
+        RouteTableId: !Ref PublicRouteTable
+    # No inbound rules: requests reach the web app through its endpoint, not
+    # the VPC. The default outbound rule allows all traffic.
+    WebAppSecurityGroup:
+      Type: AWS::EC2::SecurityGroup
+      Properties:
+        GroupDescription: Outbound traffic of the web app
+        VpcId: !Ref Vpc
