@@ -66,21 +66,21 @@
     "runs": [
       {
         "result": "pass",
-        "date": "2026-12-05",
-        "frameworkVersion": "4.48.0",
-        "runUrl": "https://github.com/serverless/examples/actions/runs/47480353328"
+        "date": "2026-12-12",
+        "frameworkVersion": "4.49.0",
+        "runUrl": "https://github.com/serverless/examples/actions/runs/48932678092"
       },
       {
         "result": "pass",
-        "date": "2026-11-28",
-        "frameworkVersion": "4.47.0",
-        "runUrl": "https://github.com/serverless/examples/actions/runs/46109001475"
+        "date": "2026-12-05",
+        "frameworkVersion": "4.48.0",
+        "runUrl": "https://github.com/serverless/examples/actions/runs/47480353328"
       }
     ],
     "verified": {
-      "date": "2026-12-05",
-      "frameworkVersion": "4.48.0",
-      "runUrl": "https://github.com/serverless/examples/actions/runs/47480353328"
+      "date": "2026-12-12",
+      "frameworkVersion": "4.49.0",
+      "runUrl": "https://github.com/serverless/examples/actions/runs/48932678092"
     }
   },
   "aws-node-durable-function": {
