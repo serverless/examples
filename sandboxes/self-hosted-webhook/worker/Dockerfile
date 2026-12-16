@@ -5,12 +5,17 @@
 # is snapshotted running (the `ready` lifecycle hook gates the snapshot). At RUN
 # TIME the `run` lifecycle hook delivers the per-session dispatch payload; the
 # worker acknowledges, handles the session, then exits.
-FROM public.ecr.aws/docker/library/node:24-slim
+#
+# The AWS base image for MicroVMs, with Node.js from its packages: random values
+# from the crypto module (session ids, keys) differ in every MicroVM started from
+# the snapshot.
+FROM public.ecr.aws/lambda/microvms:al2023-minimal
 
-# Tools the agent's bash/edit/glob/grep tool calls use inside /workspace.
-RUN apt-get update \
-  && apt-get install -y --no-install-recommends bash ca-certificates git \
-  && rm -rf /var/lib/apt/lists/*
+# Node.js, plus the tools the agent's bash/edit/glob/grep tool calls use inside
+# /workspace. shadow-utils provides useradd for the unprivileged user below.
+RUN microdnf install -y nodejs24 nodejs24-npm bash ca-certificates git shadow-utils \
+  && microdnf clean all \
+  && useradd --uid 1000 --create-home node
 
 WORKDIR /workspace
 
@@ -21,7 +26,7 @@ RUN cd /opt/worker && npm ci --omit=dev
 
 COPY worker.mjs /opt/worker/worker.mjs
 
-# Run as the unprivileged `node` user (uid 1000, ships with the base image) rather
+# Run as the unprivileged `node` user (uid 1000, created above) rather
 # than root — see the self-hosted sandbox security model. The agent's tool calls
 # write to /workspace, so it (and the worker dir) must be owned by that user.
 RUN chown -R node:node /workspace /opt/worker

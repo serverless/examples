@@ -16,19 +16,6 @@ provider:
   region: us-east-1
   runtime: nodejs24.x
   architecture: arm64
-  environment:
-    # The launcher passes only a *reference* to the env-key secret to the MicroVM.
-    MICROVM_IMAGE_IDENTIFIER: !Ref WorkerImage
-    MICROVM_EXECUTION_ROLE_ARN: !GetAtt WorkerExecutionRole.Arn
-    SIGNING_SECRET_ARN: !Ref SigningSecret
-    ENVIRONMENT_KEY_SECRET_ID: !Ref EnvironmentKeySecret
-    # The Claude self_hosted environment id. Leave empty ('') for the webhook-only
-    # test; when wiring a real managed agent (README Step 3), paste your env_... here.
-    ANTHROPIC_ENVIRONMENT_ID: '' # e.g. env_0123456789abcdef
-    # Local development only (README Step 2): deploy with
-    # --param="microvmDevEndpoint=http://127.0.0.1:9100" and the launcher sends RunMicrovm
-    # to the local MicroVMs emulator. Empty by default, so the launcher launches real MicroVMs.
-    MICROVM_DEV_ENDPOINT: ${param:microvmDevEndpoint, ''}
   iam:
     role:
       statements:
@@ -69,6 +56,21 @@ functions:
     timeout: 29
     # The launcher is tiny; 512 MB keeps cold init snappy.
     memorySize: 512
+    # On the function, not under provider: a sandbox inherits provider.environment,
+    # and these values reference the worker image itself.
+    environment:
+      # The launcher passes only a *reference* to the env-key secret to the MicroVM.
+      MICROVM_IMAGE_IDENTIFIER: !Ref WorkerImage
+      MICROVM_EXECUTION_ROLE_ARN: !GetAtt WorkerExecutionRole.Arn
+      SIGNING_SECRET_ARN: !Ref SigningSecret
+      ENVIRONMENT_KEY_SECRET_ID: !Ref EnvironmentKeySecret
+      # The Claude self_hosted environment id. Leave empty ('') for the webhook-only
+      # test; when wiring a real managed agent (README Step 3), paste your env_... here.
+      ANTHROPIC_ENVIRONMENT_ID: '' # e.g. env_0123456789abcdef
+      # Local development only (README Step 2): deploy with
+      # --param="microvmDevEndpoint=http://127.0.0.1:9100" and the launcher sends RunMicrovm
+      # to the local MicroVMs emulator. Empty by default, so the launcher launches real MicroVMs.
+      MICROVM_DEV_ENDPOINT: ${param:microvmDevEndpoint, ''}
     events:
       - http:
           path: webhook
@@ -79,6 +81,11 @@ functions:
 sandboxes:
   worker:
     artifact: ./worker # local Dockerfile + worker.mjs
+    package:
+      # The service-level patterns above keep worker/ out of the launcher's zip;
+      # they apply to the sandbox too, so put its files back here.
+      patterns:
+        - 'worker/**'
     minimumMemory: 2048
     hooks:
       ready: true # build-time snapshot gate (worker answers on :9000)

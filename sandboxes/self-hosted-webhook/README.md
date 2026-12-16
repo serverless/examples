@@ -147,7 +147,7 @@ self-hosted-webhook/
 ├── launcher/
 │   └── launcher.mjs      # verifies the webhook, calls RunMicrovm
 ├── worker/
-│   ├── Dockerfile        # the MicroVM image (non-root node base)
+│   ├── Dockerfile        # the MicroVM image (AWS base image, non-root user)
 │   ├── worker.mjs        # serves lifecycle hooks; claims + runs the session
 │   └── package.json      # worker's runtime deps (AWS SDK, Anthropic SDK)
 ├── test-webhook.mjs      # sends a synthetic, correctly-signed webhook (no Anthropic account)
@@ -366,7 +366,7 @@ Now make the worker do real work — a live Claude session running **in your loc
    ```
    Set your environment id in `serverless.yml` (so the launcher polls the right environment), then deploy, keeping the `microvmDevEndpoint` parameter from Step 2 so the worker still runs on your laptop:
    ```yaml
-   # serverless.yml → provider.environment
+   # serverless.yml → functions.launcher.environment
    ANTHROPIC_ENVIRONMENT_ID: env_XXXXXXXXXXXXXXXX
    ```
    ```bash
@@ -547,7 +547,7 @@ Intentionally omitted here to keep the example focused on the webhook → launch
 
 | Symptom | Cause & fix |
 | --- | --- |
-| Worker logs `404 NotFoundError` from the poller | Empty `ANTHROPIC_ENVIRONMENT_ID` → the worker polls an empty environment. Set it in `serverless.yml` (`provider.environment`) and redeploy. (The launcher fails fast on an empty value.) |
+| Worker logs `404 NotFoundError` from the poller | Empty `ANTHROPIC_ENVIRONMENT_ID` → the worker polls an empty environment. Set it in `serverless.yml` (`functions.launcher.environment`) and redeploy. (The launcher fails fast on an empty value.) |
 | `Port 9100 is already in use` | A leftover `serverless dev --sandbox` session. Use `--port 9200` and deploy with `--param="microvmDevEndpoint=http://127.0.0.1:9200"` to match. |
 | Deploy fails: `... did not stabilize` | Occasionally transient on first image create. Re-run `serverless deploy`. |
 | Worker logs "no Anthropic environment key is stored yet" | Expected for the synthetic test — populate `EnvironmentKeySecret` for real sessions (Step 3). |

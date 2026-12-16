@@ -146,7 +146,7 @@ export const handler = async (event) => {
 
   // Fail fast on a missing environment id. Without it the MicroVM worker would
   // poll an empty environment and fail with a 404 that looks unrelated — surface
-  // the real cause here instead. Set provider.environment.ANTHROPIC_ENVIRONMENT_ID
+  // the real cause here instead. Set functions.launcher.environment.ANTHROPIC_ENVIRONMENT_ID
   // (e.g. `export ANTHROPIC_ENVIRONMENT_ID=env_... && serverless deploy`).
   if (!process.env.ANTHROPIC_ENVIRONMENT_ID) {
     console.error(
