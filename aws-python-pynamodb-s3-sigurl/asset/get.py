@@ -56,7 +56,7 @@ def get(event, context):
         ttl = os.environ['URL_DEFAULT_TTL']
         try:
             ttl = int(event['query']['timeout'])
-        except KeyError or ValueError:
+        except (KeyError, ValueError):
             pass
         asset_id = event['path']['asset_id']
         asset = AssetModel.get(hash_key=asset_id)
