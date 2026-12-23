@@ -2959,5 +2959,17 @@
     "authorLink": "https://github.com/serverless",
     "authorName": "Serverless, Inc.",
     "authorAvatar": "https://avatars1.githubusercontent.com/u/13742415?s=200&v=4"
+  },
+  {
+    "title": "Poll a background job with AWS Lambda durable functions",
+    "name": "aws-node-durable-job",
+    "description": "Checkpoint a job receipt, poll with bounded backoff and keep the run ID if the calculation is still in progress.",
+    "githubUrl": "https://github.com/serverless/examples/tree/v4/aws-node-durable-job",
+    "framework": "v4",
+    "language": "node",
+    "platform": "aws",
+    "authorLink": "https://github.com/primitivesystemsdev",
+    "authorName": "Primitive Systems",
+    "authorAvatar": "https://avatars.githubusercontent.com/u/371611072?v=4"
   }
 ]
