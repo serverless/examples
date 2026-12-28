@@ -1,0 +1,18 @@
+service: aws-node-durable-job
+frameworkVersion: '4'
+
+provider:
+  name: aws
+  runtime: nodejs24.x
+  timeout: 30
+
+functions:
+  worker:
+    handler: handler.worker
+    durableConfig:
+      executionTimeout: 600
+
+package:
+  patterns:
+    - '!.env*'
+    - '!test/**'

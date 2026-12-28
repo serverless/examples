@@ -1,0 +1,29 @@
+{
+  "title": "Poll a background job with AWS Lambda durable functions",
+  "description": "Checkpoint a job receipt, poll with bounded backoff and keep the run ID if the calculation is still in progress.",
+  "language": "node",
+  "platform": "AWS",
+  "framework": "v4",
+  "author": {
+    "name": "Primitive Systems",
+    "link": "https://github.com/primitivesystemsdev",
+    "avatar": "https://avatars.githubusercontent.com/u/371611072?v=4"
+  },
+  "services": [
+    "lambda",
+    "iam",
+    "logs"
+  ],
+  "test": {
+    "tier": "fast",
+    "checks": [
+      {
+        "invoke": {
+          "function": "worker",
+          "event": "events/forecast.json",
+          "contains": "49415"
+        }
+      }
+    ]
+  }
+}

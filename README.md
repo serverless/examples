@@ -206,6 +206,7 @@ serverless deploy
 | [Read Parameter Store through Cloud Extensions (Node.js)](https://github.com/serverless/examples/tree/v4/aws-node-cloud-extensions-parameter-store) <br/> Deploy a Node.js function that reads a Parameter Store parameter from a local cache with AWS Systems Manager Cloud Extensions, configured with provider.cloudExtensions. | nodeJS |
 | [FastAPI web app on AWS Lambda Web Functions](https://github.com/serverless/examples/tree/v4/aws-python-fastapi-web-app) <br/> This example deploys a FastAPI app to AWS Lambda Web Functions with the Serverless Framework, on the Python 3.15 runtime. The app has no Lambda-specific code, and the Framework installs its dependencies as Linux arm64 wheels. | python |
 | [Web app with Elastic IPs on AWS Lambda Web Functions](https://github.com/serverless/examples/tree/v4/aws-node-web-app-elastic-ip) <br/> This example deploys a web app to AWS Lambda Web Functions whose outbound internet requests come from fixed Elastic IP addresses, ready for a partner's allow list, without a NAT gateway. | nodeJS |
+| [Poll a background job with AWS Lambda durable functions](https://github.com/serverless/examples/tree/v4/aws-node-durable-job) <br/> Checkpoint a job receipt, poll with bounded backoff and keep the run ID if the calculation is still in progress. | nodeJS |
 <!-- AUTO-GENERATED-CONTENT:END -->
 
 ## Community Examples

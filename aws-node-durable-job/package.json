@@ -1,0 +1,16 @@
+{
+  "name": "aws-node-durable-job",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/job.test.mjs"
+  },
+  "dependencies": {
+    "@aws/durable-execution-sdk-js": "3.0.0",
+    "@primitivesystemsdev/sdk": "0.2.0"
+  },
+  "devDependencies": {
+    "@aws/durable-execution-sdk-js-testing": "1.4.2"
+  }
+}
