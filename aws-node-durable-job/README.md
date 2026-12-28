@@ -80,6 +80,8 @@ For a calculation that should run outside Lambda, the alternate `primitive.worke
 
 To opt in, prepare the [inventory job in a development project](https://github.com/primitivesystemsdev/examples/blob/fa68a26c596e38ab9a9980e2cb2f872dc4eb26fa/python/README.md#connect-a-development-project). Supply a separate read and run key as `JOBS_API_KEY` through your function's runtime secret configuration. Change `handler: handler.worker` to `handler: primitive.worker` in `serverless.yml` and redeploy. Keep credentials out of source, event data and checkpoint results. Each new request can consume project credit. Use a fresh request ID instead of the sample ID.
 
+If the status request loses its reply, the next check uses the same run ID. If the last read gets no reply, the workflow returns `status: "unconfirmed"` and `finished: false`. Check that run with `GET /v1/runs/{runId}`. Do not start another forecast.
+
 ## Cost and cleanup
 
 The local tests create no AWS resources. Deployment can incur charges for [Lambda invocations, durable operations and checkpoint storage](https://aws.amazon.com/lambda/pricing/) and [CloudWatch Logs](https://aws.amazon.com/cloudwatch/pricing/). After any active executions finish, remove the stack.

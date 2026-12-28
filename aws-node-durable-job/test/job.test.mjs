@@ -8,6 +8,11 @@ import { worker as connected } from '../primitive.mjs'
 before(() => LocalDurableTestRunner.setupTestEnvironment({ skipTime: true }))
 after(() => LocalDurableTestRunner.teardownTestEnvironment())
 
+// The durable runner fakes the microtask that closes Response.json() in Node 24.
+function reply(data) {
+  return new Response(ReadableStream.from([Buffer.from(JSON.stringify(data))]))
+}
+
 async function execute(handlerFunction) {
   const runner = new LocalDurableTestRunner({ handlerFunction })
   const execution = await runner.run({ payload })
@@ -36,19 +41,32 @@ test('a lost submission response reuses the key, then only reads the saved run',
     if (options.method === 'POST') {
       posts.push([url, options.headers['idempotency-key'], JSON.parse(options.body)])
       if (posts.length === 1) throw new TypeError('lost response')
-      return Response.json({ ...receipt, status: 'queued' })
+      return reply({ ...receipt, status: 'queued' })
     }
     reads.push(url)
-    return Response.json({ ...receipt, status: reads.length === 1 ? 'running' : 'failed' })
+    if (reads.length === 1) throw new TypeError('lost status response')
+    return reply({ ...receipt, status: reads.length === 2 ? 'running' : 'failed' })
   })
   const result = await execute(connected)
   assert.deepEqual(posts, Array(2).fill([
     'https://primitivesystems.dev/v1/jobs/inventory/runs', 'inventory/store-4',
     { input: { stock: 300, seed: 41, trials: 100000 } },
   ]))
-  assert.deepEqual(reads, Array(2).fill('https://primitivesystems.dev/v1/runs/run_store4'))
+  assert.deepEqual(reads, Array(3).fill('https://primitivesystems.dev/v1/runs/run_store4'))
   assert.deepEqual(result, {
     requestId: 'store-4', runId: 'run_store4', status: 'failed', finished: true,
+  })
+})
+
+test('unreachable reads return the receipt without guessing the job status', async () => {
+  let reads = 0
+  const result = await execute(trackJob({
+    async submit() { return 'saved-1' },
+    async read() { reads++; return null },
+  }))
+  assert.equal(reads, 8)
+  assert.deepEqual(result, {
+    requestId: 'store-4', runId: 'saved-1', status: 'unconfirmed', finished: false,
   })
 })
 

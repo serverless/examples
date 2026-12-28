@@ -19,12 +19,14 @@ export function trackJob({ submit, read }) {
     })
 
     const result = await context.waitForCondition('poll', async (_, { attempt }) => {
-      const { status, output } = await read(runId, attempt, stock)
+      const run = await read(runId, attempt, stock)
+      if (run === null) return { status: 'unconfirmed' }
+      const { status, output } = run
       if (!terminal.has(status) && !pending.has(status)) throw new Error('Unknown job status')
       return status === 'succeeded' ? { status, output } : { status }
     }, {
       initialState: { status: 'queued' },
-      waitStrategy: ({ status }, attempt) => pending.has(status) && attempt < 8
+      waitStrategy: ({ status }, attempt) => !terminal.has(status) && attempt < 8
         ? { shouldContinue: true, delay: { seconds: Math.min(2 ** attempt, 30) } }
         : { shouldContinue: false },
     })

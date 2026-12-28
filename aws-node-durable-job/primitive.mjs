@@ -30,7 +30,13 @@ export const worker = trackJob({
     return run.id
   },
   async read(runId) {
-    const run = await client().runs.get(runId)
+    let run
+    try {
+      run = await client().runs.get(runId)
+    } catch (error) {
+      if (error.status === 0 && error.code === 'UNREACHABLE') return null
+      throw error
+    }
     if (run.job !== 'inventory' || run.id !== runId) throw new Error('Unexpected inventory run')
     return run
   },
